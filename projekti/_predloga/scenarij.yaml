@@ -43,6 +43,7 @@ prizori:
     # trajanje: 6                # sekunde; brez zvoka se oceni iz dolžine naracije
     # slog: sepija               # prepiše privzeti slog
     # prilagoditev: celota       # npr. za pokončne razglednice
+    # "9:16": {prilagoditev: celota, gibanje: mirno}   # nastavitve samo za izbrani format
     # prehod: pretapljanje       # pretapljanje | rez | crno  (prehod V ta prizor)
 
   # ── POGLAVJE: velika letnica in naslov poglavja

@@ -1,17 +1,74 @@
-# Preizkus 2.5D animacije na razglednici iz Kamre.
-# Slike niso v gitu (pravice: Kamra / ustanova lastnica) – shrani jih v slike/.
-ime: ljubljana-25d
-naslov: "Ljubljana na starih razglednicah"
-formati: ["16:9"]
-slog: original          # obdrži sepijo izvirne razglednice
+# Ena ulica, štiri razglednice – Ljubljana 1900–1935
+# Razglednice: Kamra (kamra.si). Slike niso v gitu – shrani jih v slike/ kot razglednica_1..4.jpg.
+# PRED OBJAVO: preveri dejstva v naraciji (označena v README projekta) in pridobi dovoljenje za razglednice.
+
+ime: ena-ulica-stiri-razglednice
+naslov: "Ena ulica, štiri razglednice"
+podnaslov: "Ljubljana 1900–1935 · mini dokumentarec SBC"
+formati: ["16:9", "9:16"]
+slog: original          # razglednice so že sepija oz. barvne – ohranimo izvirni videz
 zrno: 0.4
 
 prizori:
+  - tip: naslov
+    slika: slike/razglednica_3.jpg
+    obrez: [34, 30, 1458, 886]
+
+  - tip: poglavje
+    leto: 1895
+    naslov: "Mesto po potresu"
+    naracija: "Velikonočni potres leta 1895 je močno poškodoval Ljubljano. Mesto se je moralo zgraditi na novo."
+
+  - tip: slika
+    slika: slike/razglednica_1.jpg
+    obrez: [10, 10, 790, 398]
+    gibanje: priblizaj
+    fokus: [0.5, 0.3]
+    "9:16": {prilagoditev: celota}   # majhna slika – v pokončnem kadru cela, na zamegljenem ozadju
+    napis: "Marijin trg"
+    pod_napis: "Razglednica, okoli 1900"
+    naracija: "Pogled z Marijinega trga proti gradu. Ob trgu rastejo nove palače, v pritličjih se odpirajo trgovine."
+
+  - tip: slika
+    slika: slike/razglednica_2.jpg
+    obrez: [60, 45, 1065, 855]
+    gibanje: gor             # od tramvaja na ulici navzgor do gradu
+    "9:16": {gibanje: globina, fokus: [0.45, 0.62]}
+    napis: "Špitalska ulica"
+    pod_napis: "Razglednica, 1904"
+    naracija: "Po Špitalski ulici, današnji Stritarjevi, že vozi električni tramvaj. V Ljubljani je začel voziti leta 1901."
+
+  - tip: poglavje
+    leto: 1918
+    naslov: "Nova država, nov jezik ulic"
+    prehod: crno
+
   - tip: slika
     slika: slike/razglednica_3.jpg
-    obrez: [34, 30, 1458, 886]      # brez roba in rokopisnega napisa razglednice
+    obrez: [34, 30, 1458, 886]
     gibanje: globina
     fokus: [0.68, 0.3]
-    trajanje: 12
-    napis: "Marijin trg, Ljubljana"
-    pod_napis: "Pogled na Stritarjevo ulico in Ljubljanski grad"
+    napis: "Marijin trg"
+    pod_napis: "Razglednica, med obema vojnama"
+    naracija: "Isti pogled nekaj desetletij pozneje. Na trgu stoji Prešernov spomenik, odkrit leta 1905. Napis na razglednici je v slovenščini, v pritličju palače je banka."
+
+  - tip: poglavje
+    leto: 1933
+    naslov: "Mesto raste v višino"
+
+  - tip: slika
+    slika: slike/razglednica_4.jpg
+    obrez: [6, 6, 635, 905]
+    prilagoditev: celota
+    napis: "Nebotičnik"
+    pod_napis: "Razglednica, 1930-ta leta"
+    naracija: "Leta 1933 je bil dokončan Nebotičnik. S trinajstimi nadstropji je postal simbol moderne Ljubljane."
+
+  - tip: besedilo
+    narekovaji: false
+    besedilo: "Mesto niso zgradile le stavbe. Zgradili so ga ljudje, ki so si upali: trgovci, obrtniki in podjetniki."
+
+  - tip: odjava
+    viri:
+      - "Razglednice: Kamra (kamra.si)"
+      - "Besedilo: SBC – Klub slovenskih podjetnikov"

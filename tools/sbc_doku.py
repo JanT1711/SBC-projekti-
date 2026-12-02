@@ -618,8 +618,8 @@ PRIVZETO_TRAJANJE = {"slika": 6.0, "naslov": 6.5, "poglavje": 4.5, "besedilo": 7
 # ---------------------------------------------------------------- časovnica
 
 class Kontekst:
-    def __init__(self, scenarij, mapa, W, H, osnutek):
-        self.scenarij, self.mapa = scenarij, mapa
+    def __init__(self, scenarij, mapa, W, H, osnutek, fmt="16:9"):
+        self.scenarij, self.mapa, self.fmt = scenarij, mapa, fmt
         self.brand = Brand()
         self.L = Postavitev(W, H)
         self.slog = scenarij.get("slog", "crnobelo")
@@ -637,6 +637,8 @@ class Casovnica:
         s = ctx.scenarij
         privzeti_prehod = float(s.get("prehod", 1.0))
         surovi = s.get("prizori") or napaka("scenarij nima prizorov")
+        # nastavitve za posamezen format, npr.  "9:16": {prilagoditev: celota}
+        surovi = [{**d, **(d.get(ctx.fmt) or {})} for d in surovi]
 
         # prehodi (prekrivanje med prizori)
         self.prehodi = []
@@ -810,7 +812,7 @@ def izdelaj(scenarij_pot, fmt, osnutek, samo_slicice, delavci):
     W, H = FORMATI[fmt]
     if osnutek:
         W, H = W // 2, H // 2
-    ctx = Kontekst(scenarij, mapa, W, H, osnutek)
+    ctx = Kontekst(scenarij, mapa, W, H, osnutek, fmt)
     cas = Casovnica(ctx)
     _CAS = cas
 
