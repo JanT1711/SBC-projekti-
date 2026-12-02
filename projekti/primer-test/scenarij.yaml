@@ -1,0 +1,61 @@
+# Testni scenarij – preizkus vseh tipov prizorov na sintetičnih slikah.
+# Slike: python3 tools/testne_slike.py projekti/primer-test/slike
+# Zvok v mapi zvok/ so testni toni (ne pravi narator, ne prava glasba).
+
+ime: primer-test
+naslov: "Naše mesto na starih razglednicah"
+podnaslov: "Mini dokumentarec SBC"
+formati: ["16:9", "9:16"]
+slog: crnobelo
+zrno: 0.5
+glasba: zvok/glasba_test.wav
+glasba_glasnost: 0.5
+
+prizori:
+  - tip: naslov
+    slika: slike/04.jpg
+
+  - tip: slika
+    slika: slike/01.jpg
+    napis: "Pozdrav iz trga"
+    pod_napis: "Razglednica, okoli 1910"
+    naracija: "Na začetku stoletja je bil trg srce mesta. Tu so se srečevali obrtniki, trgovci in kmetje iz okolice."
+    zvok: zvok/naracija_02.wav
+
+  - tip: poglavje
+    leto: 1925
+    naslov: "Prvi podjetniki"
+    prehod: crno
+
+  - tip: slika
+    slika: slike/02.jpg
+    gibanje: desno
+    napis: "Glavna ulica"
+    naracija: "Ob glavni ulici so v nekaj letih zrasle delavnice, prva tiskarna in trgovina s kolonialnim blagom. Večina lastnikov je začela z enim samim pomočnikom."
+    zvok: zvok/naracija_04.wav
+
+  - tip: slika
+    slika: slike/03.jpg
+    prilagoditev: celota
+    slog: sepija
+    napis: "Cerkev sv. Jakoba"
+
+  - tip: citat
+    besedilo: "Kdor dela, ta tudi upa."
+    vir: "napis nad vrati stare delavnice"
+
+  - tip: slika
+    slika: slike/05.jpg
+    gibanje: priblizaj
+    fokus: [0.5, 0.7]
+    naracija: "Reka je poganjala mline in žage. Brez nje mesta, kakršnega poznamo danes, ne bi bilo."
+
+  - tip: slika
+    slika: slike/06.jpg
+    gibanje: levo
+    prehod: rez
+
+  - tip: odjava
+    viri:
+      - "Razglednice: testne slike"
+      - "Glasba: testni ton"

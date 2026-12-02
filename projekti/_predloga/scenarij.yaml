@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────────
+#  SBC mini dokumentarec – PREDLOGA SCENARIJA
+#  Kopiraj mapo _predloga v projekti/<ime-projekta>/, dodaj slike v
+#  slike/ (in posnetke naratorja v zvok/), nato zaženi:
+#     python3 tools/sbc_doku.py projekti/<ime-projekta>/scenarij.yaml --osnutek
+#  Vse poti so relativne na to mapo.
+# ─────────────────────────────────────────────────────────────────
+
+ime: moj-dokumentarec          # ime izhodnih datotek
+naslov: "Naslov dokumentarca"
+podnaslov: "Mini dokumentarec SBC"
+
+formati: ["16:9", "9:16"]      # 16:9 (YouTube, splet), 9:16 (Reels, TikTok, Shorts), 1:1, 4:5 – VEDNO v narekovajih
+slog: crnobelo                 # crnobelo | sepija | original  (privzeto za vse slike)
+prilagoditev: zapolni          # zapolni (slika čez cel ekran) | celota (cela slika na zamegljenem ozadju)
+zrno: 0.5                      # filmsko zrno 0–1 (0 = brez)
+vinjeta: true                  # rahlo zatemnjeni robovi
+logo_v_kotu: true              # SBC zvezda v desnem zgornjem kotu pri slikah
+podnapisi: true                # izpiše naracijo kot podnapis (+ izdela .srt)
+prehod: 1.0                    # privzeto trajanje pretapljanja med prizori (s)
+
+glasba: zvok/glasba.mp3        # neobvezno; samodejno se utiša, ko govori narator
+glasba_glasnost: 0.25
+
+prizori:
+  # ── NASLOV: SBC zvezda, naslov, spektralna črta, podnaslov
+  - tip: naslov
+    slika: slike/01.jpg          # neobvezno: zatemnjena slika v ozadju (sicer temno ozadje)
+    # naslov / podnaslov: neobvezno, sicer vzame zgornja
+
+  # ── SLIKA: razglednica/fotografija s počasnim gibanjem kamere
+  - tip: slika
+    slika: slike/01.jpg
+    gibanje: priblizaj           # priblizaj | oddalji | levo | desno | gor | dol | mirno  (brez = samodejno izmenjuje)
+    fokus: [0.5, 0.4]            # kam se približa (x, y od 0 do 1; 0,0 = levo zgoraj)
+    napis: "Prešernov trg"       # napis levo zgoraj
+    pod_napis: "Razglednica, okoli 1910"
+    naracija: "Besedilo, ki ga govori narator. Izpiše se tudi kot podnapis."
+    zvok: zvok/01.mp3            # posnetek naratorja; prizor se samodejno podaljša, da se izgovori do konca
+    # trajanje: 6                # sekunde; brez zvoka se oceni iz dolžine naracije
+    # slog: sepija               # prepiše privzeti slog
+    # prilagoditev: celota       # npr. za pokončne razglednice
+    # prehod: pretapljanje       # pretapljanje | rez | crno  (prehod V ta prizor)
+
+  # ── POGLAVJE: velika letnica in naslov poglavja
+  - tip: poglavje
+    leto: 1925
+    naslov: "Prvi podjetniki"
+    prehod: crno
+
+  # ── CITAT / BESEDILO: izpisano besedilo na temnem ozadju
+  - tip: citat
+    besedilo: "Kdor dela, ta tudi upa."
+    vir: "napis nad vrati stare delavnice"
+    # narekovaji: false
+
+  # ── ODJAVA: bel zaslon z logotipom SBC in viri
+  - tip: odjava
+    viri:
+      - "Razglednice: zbirka ..."
+      - "Glasba: ..."
+    # vrstice: ["SBC – Klub slovenskih podjetnikov", "www.sbc.si"]
