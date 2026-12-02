@@ -32,6 +32,9 @@ prizori:
   - tip: slika
     slika: slike/01.jpg
     gibanje: priblizaj           # priblizaj | oddalji | levo | desno | gor | dol | mirno  (brez = samodejno izmenjuje)
+                                 # globina | globina-desno | globina-levo = 2.5D paralaksa (oceni globino slike)
+    # obrez: [34, 30, 1458, 886] # izrez v pikslih (x0, y0, x1, y1), npr. brez roba razglednice
+    # moc: 1.0                   # moč 2.5D paralakse
     fokus: [0.5, 0.4]            # kam se približa (x, y od 0 do 1; 0,0 = levo zgoraj)
     napis: "Prešernov trg"       # napis levo zgoraj
     pod_napis: "Razglednica, okoli 1910"

@@ -2,3 +2,5 @@ pyyaml
 pillow
 numpy
 cairosvg
+onnxruntime
+opencv-python-headless

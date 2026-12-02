@@ -1,0 +1,17 @@
+# Preizkus 2.5D animacije na razglednici iz Kamre.
+# Slike niso v gitu (pravice: Kamra / ustanova lastnica) – shrani jih v slike/.
+ime: ljubljana-25d
+naslov: "Ljubljana na starih razglednicah"
+formati: ["16:9"]
+slog: original          # obdrži sepijo izvirne razglednice
+zrno: 0.4
+
+prizori:
+  - tip: slika
+    slika: slike/razglednica_3.jpg
+    obrez: [34, 30, 1458, 886]      # brez roba in rokopisnega napisa razglednice
+    gibanje: globina
+    fokus: [0.68, 0.3]
+    trajanje: 12
+    napis: "Marijin trg, Ljubljana"
+    pod_napis: "Pogled na Stritarjevo ulico in Ljubljanski grad"

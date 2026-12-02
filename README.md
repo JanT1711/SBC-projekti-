@@ -50,3 +50,11 @@ Testni zvoki v `projekti/primer-test/zvok/` so le toni za preizkus mešanja zvok
 
 Uporabljaj samo gradivo, za katero ima SBC pravice (lastne zbirke, zbirke z dovoljenjem, javna domena).
 Vire navedi v odjavi (`viri:`).
+
+## 2.5D animacija (»3D razglednica«)
+
+`gibanje: globina` (ali `globina-desno`, `globina-levo`) oceni globino slike z modelom MiDaS in naredi
+paralakso: ljudje in vozovi spredaj se premikajo hitreje kot hiše, grad in nebo zadaj.
+Model (66 MB, licenca MIT) se ob prvi uporabi sam prenese v `brand/modeli/`.
+Samostojno: `python3 tools/animiraj_25d.py slika.jpg izhod.mp4 --obrez x0,y0,x1,y1 --fokus 0.6,0.3`.
+Najbolje deluje na slikah z jasnimi plastmi (ulica spredaj, stavbe, hrib/nebo zadaj).

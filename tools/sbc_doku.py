@@ -204,8 +204,10 @@ def crta_spektra(brand, sirina, visina):
 
 # ---------------------------------------------------------------- slike in učinki
 
-def pripravi_sliko(pot, slog):
+def pripravi_sliko(pot, slog, obrez=None):
     img = ImageOps.exif_transpose(Image.open(pot)).convert("RGB")
+    if obrez:  # [x0, y0, x1, y1] v pikslih izvirne slike, npr. brez roba razglednice
+        img = img.crop(tuple(int(v) for v in obrez))
     if slog in ("crnobelo", "sepija"):
         siva = ImageOps.autocontrast(ImageOps.grayscale(img), cutoff=0.5)
         if slog == "sepija":
@@ -316,6 +318,26 @@ class KenBurns:
         return self.vir.transform((self.W, self.H), Image.AFFINE, (a, 0, c, 0, e, f), resample=Image.BICUBIC)
 
 
+class Globina:
+    """2.5D gibanje (paralaksa po oceni globine) – glej tools/animiraj_25d.py.
+    gibanje: globina (vožnja naprej), globina-desno, globina-levo."""
+
+    def __init__(self, img, W, H, gibanje, fokus, moc):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        try:
+            from animiraj_25d import Paralaksa
+        except ImportError as e:
+            napaka(f"za 'gibanje: globina' namesti: pip install onnxruntime opencv-python-headless ({e})")
+        smer = {"globina": "naprej", "globina-desno": "desno", "globina-levo": "levo"}.get(gibanje)
+        if smer is None:
+            napaka(f"neznano gibanje '{gibanje}'; možno: globina, globina-desno, globina-levo")
+        print(f"  ocenjujem globino slike ({gibanje}) ...")
+        self.p = Paralaksa(np.asarray(img), W, H, smer, tuple(fokus) if fokus else (0.5, 0.4), moc)
+
+    def okvir(self, p):
+        return Image.fromarray(self.p.okvir(p))
+
+
 # ---------------------------------------------------------------- prizori
 
 class Postavitev:
@@ -415,8 +437,11 @@ class PrizorSlika(Prizor):
             napaka(f"slika ne obstaja: {pot}")
         gib = d.get("gibanje") or GIBANJA_SAMODEJNO[ctx.stevec_gibanj % len(GIBANJA_SAMODEJNO)]
         ctx.stevec_gibanj += 1
-        self.kb = KenBurns(pripravi_sliko(pot, d.get("slog", ctx.slog)), L.W, L.H, gib,
-                           d.get("fokus"), d.get("prilagoditev", ctx.prilagoditev))
+        slika = pripravi_sliko(pot, d.get("slog", ctx.slog), d.get("obrez"))
+        if str(gib).startswith("globina"):
+            self.kb = Globina(slika, L.W, L.H, gib, d.get("fokus"), float(d.get("moc", 1.0)))
+        else:
+            self.kb = KenBurns(slika, L.W, L.H, gib, d.get("fokus"), d.get("prilagoditev", ctx.prilagoditev))
         self.uporabi_ucinke = True
 
         if d.get("napis"):
