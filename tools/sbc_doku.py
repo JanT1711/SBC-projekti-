@@ -104,7 +104,13 @@ def prelomi(besedilo, pisava, max_sirina):
     vrstice = []
     for odstavek in str(besedilo).split("\n"):
         trenutna = ""
-        for beseda in odstavek.split():
+        besede = []
+        for b in odstavek.split():  # enočrkovni predlogi (s, z, v, k, o, a, i) ostanejo z naslednjo besedo
+            if besede and len(besede[-1]) == 1 and besede[-1].lower() in "szvkhoai":
+                besede[-1] += " " + b
+            else:
+                besede.append(b)
+        for beseda in besede:
             poskus = (trenutna + " " + beseda).strip()
             if pisava.getlength(poskus) <= max_sirina or not trenutna:
                 trenutna = poskus

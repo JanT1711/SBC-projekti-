@@ -35,7 +35,7 @@ V `brand/`: logotip (črn, bel, samo zvezda), `brand.json` z barvami in pisavami
 
 - Barve spektra so vzete iz logotipa SBC (12 krakov zvezde) – uporabljene za spektralno črto pod naslovi in napisi.
 - Rdeča `#C9242D` je iz potrjene predloge za partnerske predstavitve.
-- **Pisave so začasne** (Inter, Caladea Italic za citate) – zamenjaj v `brand.json`, ko bo potrjena CGP SBC.
+- Pisave in turkizna `#00b8b0` so vzete s www.sbc.si: **Playfair Display** (naslovi, letnice, citati) in **Open Sans** (napisi, podnapisi).
 
 ## Testni primer
 

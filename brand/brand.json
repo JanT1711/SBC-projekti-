@@ -1,6 +1,5 @@
 {
-  "_opomba": "Vizualni elementi SBC za mini dokumentarce. Barve spektra so vzete neposredno iz logotipa (sbc_logo_crn.svg). Rdeča je iz potrjene predloge za partnerske predstavitve. Pisave so ZAČASNE (Inter + Caladea), dokler jih ne potrdimo s sbc.si oziroma CGP priročnikom.",
-
+  "_opomba": "Vizualni elementi SBC za mini dokumentarce. Pisave in turkizna/oranžna sta vzeti s www.sbc.si (main.css: Playfair Display za naslove in citate, Open Sans, --bs-primary 0,184,176 = #00b8b0, .btn-accent #f14a20). Barve spektra so iz logotipa (sbc_logo_crn.svg). Rdeča je iz potrjene predloge za partnerske predstavitve.",
   "barve": {
     "crna_logotip": "#1a1818",
     "ozadje_temno": "#121111",
@@ -10,27 +9,35 @@
     "rdeca": "#C9242D",
     "rdeca_temna": "#7A1E23",
     "spekter": [
-      "#f9ee00", "#e1e55a", "#b1d465", "#6cc38f",
-      "#00b8b0", "#008bb3", "#3e56a5", "#624a9f",
-      "#9456a0", "#b05269", "#f26c6c", "#fea141"
-    ]
+      "#f9ee00",
+      "#e1e55a",
+      "#b1d465",
+      "#6cc38f",
+      "#00b8b0",
+      "#008bb3",
+      "#3e56a5",
+      "#624a9f",
+      "#9456a0",
+      "#b05269",
+      "#f26c6c",
+      "#fea141"
+    ],
+    "primarna": "#00b8b0",
+    "poudarek": "#f14a20"
   },
-
   "pisave": {
-    "naslov": "pisave/InterDisplay-Bold.otf",
-    "naslov_lahka": "pisave/InterDisplay-Light.otf",
-    "napis": "pisave/Inter-SemiBold.otf",
-    "besedilo": "pisave/Inter-Medium.otf",
-    "drobno": "pisave/Inter-Regular.otf",
-    "citat": "pisave/Caladea-Italic.ttf"
+    "naslov": "pisave/PlayfairDisplay-700.ttf",
+    "naslov_lahka": "pisave/PlayfairDisplay-400.ttf",
+    "napis": "pisave/OpenSans-600.ttf",
+    "besedilo": "pisave/OpenSans-500.ttf",
+    "drobno": "pisave/OpenSans-400.ttf",
+    "citat": "pisave/PlayfairDisplay-400Italic.ttf"
   },
-
   "logotip": {
     "crn": "sbc_logo_crn.svg",
     "bel": "sbc_logo_bel.svg",
     "ikona": "sbc_ikona.svg"
   },
-
   "odjava": {
     "vrstica_1": "SBC – Klub slovenskih podjetnikov",
     "vrstica_2": "www.sbc.si"
